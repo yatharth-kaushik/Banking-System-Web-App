@@ -1,7 +1,10 @@
 <div align="center">
 
-<!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071026,50:5b7cfa,100:22d3a8&height=210&section=header&text=MyBank%20%E2%80%94%20Digital%20Banking%20System&fontSize=36&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Neo-Fintech%20Glassmorphic%20Banking%20%E2%80%A2%20Instant%20Transfers%20%26%20Savings%20Goals&descAlignY=60&descSize=16" width="100%" alt="MyBank Header Banner"/>
+<!-- Project Logo & Title -->
+<img src="mybank-logo-icon.png" width="88" alt="MyBank Logo"/>
+
+<h1>MyBank — Digital Banking System</h1>
+<p><em>Neo-Fintech Glassmorphic Banking • Instant Transfers &amp; Savings Goals</em></p>
 
 <!-- Animated Typing Tagline -->
 <a href="#features">
@@ -74,9 +77,6 @@ banking-system/
 ---
 
 <div align="center">
-
-<!-- Animated Wave Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22d3a8,50:5b7cfa,100:071026&height=120&section=footer" width="100%" alt="MyBank Footer"/>
 
 **Built with ❤️ for modern digital banking.**
 
