@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyBank – Banking Management System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-  <link rel="shortcut icon" href="mybank-logo-icon.svg" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBank – Banking Management System</title>
+  <link rel="icon" type="image/png" href="mybank-logo-icon.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -22,38 +23,57 @@
   <div class="auth-wrapper">
     <div class="brand-panel">
       <div class="brand-logo">
-        <div class="logo-icon">₹</div>
+        <img src="mybank-logo-icon.png?v=4" alt="MyBank Logo" class="brand-logo-img">
         <span class="logo-text">MyBank</span>
       </div>
       <h1>Banking made<br>simple &amp; secure.</h1>
-      <p>Manage your money, track transactions, and transfer funds instantly with a premium digital banking experience.</p>
+      <p>Manage your money, track cashflow, set savings goals, and transfer funds instantly with a modern Neo-Fintech experience.</p>
       <ul class="brand-points">
-        <li><span>✓</span> Instant Transfers</li>
-        <li><span>✓</span> Real-time Balance Updates</li>
-        <li><span>✓</span> Bank-grade Security</li>
-        <li><span>✓</span> 24/7 Access</li>
+        <li><span>✓</span> Instant Transfers with Confirmation</li>
+        <li><span>✓</span> Exact Paise Precision &amp; Cashflow Chart</li>
+        <li><span>✓</span> SHA-256 PIN Security &amp; Quick Autofill</li>
+        <li><span>✓</span> Filterable Statements &amp; CSV Export</li>
       </ul>
     </div>
 
     <div class="form-panel">
       <div class="form-card glass">
         <div class="mobile-logo">
-          <div class="logo-icon">₹</div>
+          <img src="mybank-logo-icon.png?v=4" alt="MyBank Logo" class="brand-logo-img sm">
           <span class="logo-text">MyBank</span>
         </div>
         <h2>Welcome back</h2>
-        <p class="subtitle">Login to access your dashboard</p>
+        <p class="subtitle">Login to access your digital banking dashboard</p>
 
-        <form id="loginForm" autocomplete="off">
+        <!-- Saved Accounts Quick-Fill (Google Password Manager style) -->
+        <div id="savedAccountsBox" class="saved-accounts-box hidden">
+          <div class="saved-accounts-label">🔑 Saved Accounts (Tap to Autofill)</div>
+          <div id="savedAccountsList" class="saved-accounts-list"></div>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
           <div class="input-group">
             <label for="loginAccountNumber">Account Number</label>
-            <input type="text" id="loginAccountNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account number" required>
+            <input type="text" id="loginAccountNumber" name="username" autocomplete="username" inputmode="numeric" maxlength="10" placeholder="10-digit account number" required>
           </div>
           <div class="input-group">
-            <label for="loginPin">PIN</label>
-            <input type="password" id="loginPin" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" required>
+            <label for="loginPin">4-Digit PIN</label>
+            <div class="pin-input-wrap">
+              <input type="password" id="loginPin" name="password" autocomplete="current-password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="loginPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Login</button>
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberAccountCheck" checked>
+              <span>Remember me</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="saveVaultCheck" checked>
+              <span>Save for quick autofill</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login →</button>
         </form>
 
         <div class="divider"><span>or</span></div>
@@ -73,25 +93,35 @@
     <div class="form-panel">
       <div class="form-card glass">
         <div class="mobile-logo">
-          <div class="logo-icon">₹</div>
+          <img src="mybank-logo-icon.png?v=4" alt="MyBank Logo" class="brand-logo-img sm">
           <span class="logo-text">MyBank</span>
         </div>
         <h2>Create Account</h2>
-        <p class="subtitle">Open your MyBank account in seconds</p>
+        <p class="subtitle">Open your MyBank account in seconds — auto-copied &amp; saved!</p>
 
-        <form id="registerForm" autocomplete="off">
+        <form id="registerForm" autocomplete="on">
           <div class="input-group">
             <label for="regName">Account Holder Name</label>
-            <input type="text" id="regName" placeholder="Enter your full name" required>
+            <input type="text" id="regName" name="name" autocomplete="name" placeholder="Enter your full name" required>
           </div>
           <div class="input-group">
             <label for="regPin">4-Digit PIN</label>
-            <input type="password" id="regPin" inputmode="numeric" maxlength="4" placeholder="Create a 4-digit PIN" required>
+            <div class="pin-input-wrap">
+              <input type="password" id="regPin" name="new-password" autocomplete="new-password" inputmode="numeric" maxlength="4" placeholder="Create a 4-digit PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="regPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
           <div class="input-group">
             <label for="regConfirmPin">Confirm PIN</label>
-            <input type="password" id="regConfirmPin" inputmode="numeric" maxlength="4" placeholder="Confirm your PIN" required>
+            <div class="pin-input-wrap">
+              <input type="password" id="regConfirmPin" autocomplete="new-password" inputmode="numeric" maxlength="4" placeholder="Confirm your PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="regConfirmPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
+          <label class="checkbox-label" style="margin-bottom: 16px;">
+            <input type="checkbox" id="regSaveVaultCheck" checked>
+            <span>Save Account Number &amp; PIN for quick autofill</span>
+          </label>
           <button type="submit" class="btn btn-primary btn-block">Create Account</button>
         </form>
 
@@ -110,13 +140,16 @@
     <div class="form-panel">
       <div class="form-card glass success-card">
         <div class="success-icon">✓</div>
-        <h2>Account Created Successfully!</h2>
-        <p class="subtitle">Please save your account number safely</p>
+        <h2>Account Created!</h2>
+        <p class="subtitle" id="successCopyStatus">Your account number has been copied to your clipboard</p>
 
         <div class="success-details">
           <div class="success-row">
             <span>Account Number</span>
-            <strong id="successAccNumber">-</strong>
+            <div class="copy-inline">
+              <strong id="successAccNumber">-</strong>
+              <button type="button" id="copySuccessAccBtn" class="btn-copy-sm">Copy</button>
+            </div>
           </div>
           <div class="success-row">
             <span>Initial Balance</span>
@@ -124,7 +157,7 @@
           </div>
         </div>
 
-        <button id="goToLoginBtn" class="btn btn-primary btn-block">Continue to Login</button>
+        <button id="goToLoginBtn" class="btn btn-primary btn-block">Continue to Login →</button>
       </div>
     </div>
   </div>
@@ -135,95 +168,166 @@
 
   <!-- Mobile Top Bar -->
   <div class="mobile-topbar">
-    <button id="menuToggleBtn" class="icon-btn">☰</button>
+    <button id="menuToggleBtn" class="icon-btn" aria-label="Open menu">☰</button>
     <div class="brand-logo small">
-      <div class="logo-icon">₹</div>
+      <img src="mybank-logo-icon.png?v=4" alt="MyBank Logo" class="brand-logo-img xs">
       <span class="logo-text">MyBank</span>
     </div>
-    <div></div>
+    <div class="header-profile mobile-profile">
+      <div class="header-avatar sm" id="mobileAvatarCircle"></div>
+      <span class="header-user-label" id="mobileUserLabel">Guest</span>
+    </div>
   </div>
 
   <!-- Sidebar Overlay for Mobile -->
   <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
 
-  <!-- Sidebar -->
+  <!-- Glassy Sidebar -->
   <aside id="sidebar" class="sidebar">
+    <div class="sidebar-glow glow-1"></div>
+    <div class="sidebar-glow glow-2"></div>
+
     <div class="sidebar-header">
       <div class="brand-logo">
-        <div class="logo-icon">₹</div>
-        <span class="logo-text">MyBank</span>
+        <img src="mybank-logo-icon.png?v=4" alt="MyBank Logo" class="brand-logo-img sm">
+        <div>
+          <span class="logo-text">MyBank</span>
+          <span class="sidebar-sub">Digital Banking</span>
+        </div>
       </div>
+      <button id="sidebarCloseBtn" class="sidebar-close" aria-label="Close menu">&times;</button>
     </div>
 
     <nav class="sidebar-nav">
       <button class="nav-item active" data-section="dashboard-section">
-        <span class="nav-icon">⌂</span> Dashboard
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Dashboard</span>
       </button>
       <button class="nav-item" data-section="balance-section">
-        <span class="nav-icon">◆</span> Check Balance
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Check Balance</span>
       </button>
       <button class="nav-item" data-section="deposit-section">
-        <span class="nav-icon">↓</span> Deposit Money
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+        <span>Deposit Money</span>
       </button>
       <button class="nav-item" data-section="withdraw-section">
-        <span class="nav-icon">↑</span> Withdraw Money
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+        <span>Withdraw Money</span>
       </button>
       <button class="nav-item" data-section="transfer-section">
-        <span class="nav-icon">⇄</span> Transfer Money
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+        <span>Transfer Money</span>
       </button>
       <button class="nav-item" data-section="history-section">
-        <span class="nav-icon">≡</span> Transaction History
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span>Transaction History</span>
+      </button>
+      <button class="nav-item" data-section="goals-section">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Savings Goals</span>
       </button>
       <button class="nav-item" data-section="account-section">
-        <span class="nav-icon">☺</span> Account Details
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Account Details</span>
       </button>
       <button class="nav-item" data-section="changepin-section">
-        <span class="nav-icon">⚿</span> Change PIN
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Change PIN</span>
       </button>
     </nav>
 
     <button id="logoutBtn" class="logout-btn">
-      <span class="nav-icon">⏻</span> Logout
+      <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Logout</span>
     </button>
   </aside>
 
   <!-- Main Content -->
   <main class="main-content">
 
+    <!-- Desktop Top Header -->
+    <div class="desktop-topbar">
+      <div>
+        <h1 id="welcomeName">Welcome back!</h1>
+        <p class="muted">Real-time overview of your MyBank account</p>
+      </div>
+      <div class="topbar-right">
+        <div class="header-profile">
+          <div class="header-avatar" id="headerAvatarCircle"></div>
+          <span class="header-user-label" id="headerUserLabel">Guest</span>
+        </div>
+      </div>
+    </div>
+
     <!-- DASHBOARD SECTION -->
     <div id="dashboard-section" class="content-section">
-      <div class="section-header">
-        <div>
-          <h1 id="welcomeName">Welcome back!</h1>
-          <p class="muted">Here's an overview of your account</p>
+      <div class="dash-top-grid">
+        <!-- Virtual Bank Card -->
+        <div class="virtual-card">
+          <div class="vc-row">
+            <span class="vc-label">Available Balance</span>
+            <span class="vc-badge">ACTIVE</span>
+          </div>
+          <h2 id="dashBalance" class="vc-balance">₹0.00</h2>
+          <div class="vc-footer">
+            <div>
+              <span class="vc-sub-label">ACCOUNT NUMBER</span>
+              <div class="vc-acc-row">
+                <span id="dashAccNumber" class="vc-acc-num">••••••••••</span>
+                <button type="button" id="toggleAccVisBtn" class="vc-mini-btn" title="Show/Hide Account Number">👁️</button>
+                <button type="button" id="copyDashAccBtn" class="vc-mini-btn" title="Copy Account Number">Copy</button>
+              </div>
+            </div>
+            <div class="vc-holder-box">
+              <span class="vc-sub-label">HOLDER</span>
+              <strong id="dashHolderName">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 KPI Stats + Quick Actions -->
+        <div class="dash-stats-col">
+          <div class="kpi-row">
+            <div class="card stat-card">
+              <p class="card-label">Total Inflow</p>
+              <h3 id="statDeposits" class="text-mint">₹0.00</h3>
+            </div>
+            <div class="card stat-card">
+              <p class="card-label">Total Outflow</p>
+              <h3 id="statWithdrawals" class="text-warn">₹0.00</h3>
+            </div>
+            <div class="card stat-card">
+              <p class="card-label">Transactions</p>
+              <h3 id="statTxnCount" class="text-blue">0</h3>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-btn" data-section="deposit-section">↓ Deposit</button>
+            <button class="quick-btn" data-section="withdraw-section">↑ Withdraw</button>
+            <button class="quick-btn" data-section="transfer-section">⇄ Transfer</button>
+            <button class="quick-btn" data-section="goals-section">🎯 Goals</button>
+          </div>
         </div>
       </div>
 
-      <div class="cards-grid">
-        <div class="card balance-card">
-          <p class="card-label">Current Balance</p>
-          <h2 id="dashBalance">₹0.00</h2>
-          <p class="card-sub">Account No: <span id="dashAccNumber">-</span></p>
+      <!-- Cashflow Chart + Savings Goal Summary -->
+      <div class="dash-mid-grid">
+        <div class="card chart-card">
+          <div class="table-card-header">
+            <h3>Cashflow Overview</h3>
+            <span class="pill-mint">Last 7 Transactions</span>
+          </div>
+          <div id="cashflowChartWrap" class="chart-wrap"></div>
         </div>
-        <div class="card stat-card">
-          <p class="card-label">Total Deposits</p>
-          <h3 id="statDeposits">₹0.00</h3>
-        </div>
-        <div class="card stat-card">
-          <p class="card-label">Total Withdrawals</p>
-          <h3 id="statWithdrawals">₹0.00</h3>
-        </div>
-        <div class="card stat-card">
-          <p class="card-label">Total Transactions</p>
-          <h3 id="statTxnCount">0</h3>
-        </div>
-      </div>
 
-      <div class="quick-actions">
-        <button class="quick-btn" data-section="deposit-section">↓ Deposit</button>
-        <button class="quick-btn" data-section="withdraw-section">↑ Withdraw</button>
-        <button class="quick-btn" data-section="transfer-section">⇄ Transfer</button>
-        <button class="quick-btn" data-section="history-section">≡ History</button>
+        <div class="card goals-preview-card">
+          <div class="table-card-header">
+            <h3>Savings Goals</h3>
+            <button class="link-btn" data-section="goals-section">Manage →</button>
+          </div>
+          <div id="dashGoalsPreview"></div>
+        </div>
       </div>
 
       <div class="table-card">
@@ -240,7 +344,13 @@
       <div class="section-header"><h1>Check Balance</h1></div>
       <div class="card profile-card">
         <div class="profile-row"><span>Account Holder Name</span><strong id="balName">-</strong></div>
-        <div class="profile-row"><span>Account Number</span><strong id="balAccNumber">-</strong></div>
+        <div class="profile-row">
+          <span>Account Number</span>
+          <div class="copy-inline">
+            <strong id="balAccNumber">-</strong>
+            <button type="button" id="copyBalAccBtn" class="btn-copy-sm">Copy</button>
+          </div>
+        </div>
         <div class="profile-row highlight"><span>Current Balance</span><strong id="balAmount">₹0.00</strong></div>
       </div>
     </div>
@@ -248,6 +358,7 @@
     <!-- DEPOSIT SECTION -->
     <div id="deposit-section" class="content-section hidden">
       <div class="section-header"><h1>Deposit Money</h1></div>
+      <div class="live-balance-pill">Available Balance: <strong class="live-bal-val">₹0.00</strong></div>
       <div class="card form-card-inline">
         <form id="depositForm">
           <div class="input-group">
@@ -262,6 +373,7 @@
     <!-- WITHDRAW SECTION -->
     <div id="withdraw-section" class="content-section hidden">
       <div class="section-header"><h1>Withdraw Money</h1></div>
+      <div class="live-balance-pill">Available Balance: <strong class="live-bal-val">₹0.00</strong></div>
       <div class="card form-card-inline">
         <form id="withdrawForm">
           <div class="input-group">
@@ -276,27 +388,75 @@
     <!-- TRANSFER SECTION -->
     <div id="transfer-section" class="content-section hidden">
       <div class="section-header"><h1>Transfer Money</h1></div>
-      <div class="card form-card-inline">
-        <form id="transferForm">
-          <div class="input-group">
-            <label for="transferAccNumber">Receiver Account Number</label>
-            <input type="text" id="transferAccNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account number" required>
+      <div class="live-balance-pill">Available Balance: <strong class="live-bal-val">₹0.00</strong></div>
+
+      <div class="transfer-grid">
+        <div class="card form-card-inline">
+          <form id="transferForm">
+            <div class="input-group">
+              <label for="transferAccNumber">Receiver Account Number</label>
+              <input type="text" id="transferAccNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account number" required>
+            </div>
+            <div class="input-group">
+              <label for="transferAmount">Amount (₹)</label>
+              <input type="number" id="transferAmount" min="1" step="0.01" placeholder="0.00" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Review &amp; Transfer →</button>
+          </form>
+        </div>
+
+        <!-- Saved Beneficiaries / Quick Pay -->
+        <div class="card">
+          <div class="table-card-header">
+            <h3>Saved Beneficiaries</h3>
           </div>
-          <div class="input-group">
-            <label for="transferAmount">Amount (₹)</label>
-            <input type="number" id="transferAmount" min="1" step="0.01" placeholder="0.00" required>
-          </div>
-          <button type="submit" class="btn btn-primary">Transfer</button>
-        </form>
+          <form id="addBeneficiaryForm" class="beneficiary-form">
+            <input type="text" id="benNickname" placeholder="Nickname (e.g. Riya)" required>
+            <input type="text" id="benAccNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account no" required>
+            <button type="submit" class="btn btn-outline btn-sm">+ Save</button>
+          </form>
+          <div id="beneficiariesList" class="beneficiaries-list"></div>
+        </div>
       </div>
     </div>
 
     <!-- TRANSACTION HISTORY SECTION -->
     <div id="history-section" class="content-section hidden">
-      <div class="section-header"><h1>Transaction History</h1></div>
+      <div class="section-header row-between">
+        <h1>Transaction History</h1>
+        <button id="exportHistoryCsvBtn" class="btn btn-outline btn-sm">⬇ Export CSV</button>
+      </div>
       <div class="table-card">
+        <div class="history-toolbar">
+          <input type="text" id="historySearchInput" placeholder="Search by ID or type...">
+          <select id="historyTypeFilter">
+            <option value="all">All Types</option>
+            <option value="Deposit">Deposit</option>
+            <option value="Withdraw">Withdraw</option>
+            <option value="Transfer Sent">Transfer Sent</option>
+            <option value="Transfer Received">Transfer Received</option>
+            <option value="Goal Deposit">Goal Deposit</option>
+            <option value="Goal Withdraw">Goal Withdraw</option>
+          </select>
+          <input type="date" id="historyDateFilter">
+          <button id="clearHistoryFiltersBtn" class="btn btn-outline btn-sm">Clear</button>
+        </div>
         <div id="historyTableWrap" class="table-wrap"></div>
       </div>
+    </div>
+
+    <!-- SAVINGS GOALS SECTION -->
+    <div id="goals-section" class="content-section hidden">
+      <div class="section-header"><h1>Savings Goals</h1></div>
+      <div class="card" style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 14px;">Create a Savings Goal</h3>
+        <form id="createGoalForm" class="goal-create-form">
+          <input type="text" id="goalTitleInput" placeholder="Goal name (e.g. Emergency Fund)" required>
+          <input type="number" id="goalTargetInput" min="1" step="0.01" placeholder="Target Amount (₹)" required>
+          <button type="submit" class="btn btn-primary">+ Create Goal</button>
+        </form>
+      </div>
+      <div id="goalsGrid" class="goals-grid"></div>
     </div>
 
     <!-- ACCOUNT DETAILS SECTION -->
@@ -305,7 +465,13 @@
       <div class="card profile-card">
         <div class="profile-avatar" id="profileAvatar">U</div>
         <div class="profile-row"><span>Account Holder Name</span><strong id="accName">-</strong></div>
-        <div class="profile-row"><span>Account Number</span><strong id="accNumber">-</strong></div>
+        <div class="profile-row">
+          <span>Account Number</span>
+          <div class="copy-inline">
+            <strong id="accNumber">-</strong>
+            <button type="button" id="copyDetailsAccBtn" class="btn-copy-sm">Copy</button>
+          </div>
+        </div>
         <div class="profile-row"><span>Current Balance</span><strong id="accBalance">₹0.00</strong></div>
         <div class="profile-row"><span>Account Created</span><strong id="accCreated">-</strong></div>
       </div>
@@ -318,15 +484,24 @@
         <form id="changePinForm">
           <div class="input-group">
             <label for="currentPin">Current PIN</label>
-            <input type="password" id="currentPin" inputmode="numeric" maxlength="4" placeholder="Current 4-digit PIN" required>
+            <div class="pin-input-wrap">
+              <input type="password" id="currentPin" inputmode="numeric" maxlength="4" placeholder="Current 4-digit PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="currentPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
           <div class="input-group">
             <label for="newPin">New PIN</label>
-            <input type="password" id="newPin" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" required>
+            <div class="pin-input-wrap">
+              <input type="password" id="newPin" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="newPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
           <div class="input-group">
             <label for="confirmNewPin">Confirm New PIN</label>
-            <input type="password" id="confirmNewPin" inputmode="numeric" maxlength="4" placeholder="Confirm new PIN" required>
+            <div class="pin-input-wrap">
+              <input type="password" id="confirmNewPin" inputmode="numeric" maxlength="4" placeholder="Confirm new PIN" required>
+              <button type="button" class="eye-btn" data-toggle-pin="confirmNewPin" aria-label="Show PIN">👁️</button>
+            </div>
           </div>
           <button type="submit" class="btn btn-primary">Change PIN</button>
         </form>
@@ -336,6 +511,19 @@
   </main>
 </section>
 
-<script src="script.js"></script>
+<!-- ============ CONFIRMATION MODAL (TRANSFER / WITHDRAW) ============ -->
+<div id="confirmTxnModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2 id="confirmTxnTitle">Confirm Transaction</h2>
+    <p id="confirmTxnMessage" class="muted" style="margin: 8px 0 18px;"></p>
+    <div id="confirmTxnDetails" class="confirm-details"></div>
+    <div class="modal-actions">
+      <button type="button" id="cancelTxnBtn" class="btn btn-outline">Cancel</button>
+      <button type="button" id="approveTxnBtn" class="btn btn-primary">Confirm &amp; Proceed</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=1"></script>
 </body>
 </html>
